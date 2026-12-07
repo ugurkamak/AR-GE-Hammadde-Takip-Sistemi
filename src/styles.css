@@ -792,3 +792,112 @@ th, td { padding: 10px 12px; }
   .activity-toolbar { align-items:stretch; flex-direction:column; padding:14px; gap:10px; }
   .activity-toolbar input { width:100%; }
 }
+
+
+/* ==========================================================
+   Profesyonel görünüm katmanı
+   ikonlar, menü grupları, uyarı şeridi, giriş ekranı
+   ========================================================== */
+.icon { flex: none; display: block; }
+.nav .ico { display: inline-flex; align-items: center; justify-content: center; width: 22px; opacity: .85; }
+.nav a.active .ico { opacity: 1; color: var(--pigment); }
+
+/* kenar çubuğu */
+.nav-group + .nav-group { margin-top: 14px; }
+.nav-title {
+  padding: 4px 12px 6px; font-size: 10.5px; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase; color: #6f8396;
+}
+.user-chip { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pigment); color: #2a1f05; font-size: 13px; font-weight: 700;
+}
+.user-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.user-meta .who { color: #fff; font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-meta .role { color: #8fa0b0; font-size: 11.5px; }
+.btn-signout { background: transparent; border-color: #34475a; color: #cfd8e0; }
+.btn-signout:hover { background: #22313f; color: #fff; }
+
+/* üst bar ve alt menü ikonları */
+.menu-toggle, .topbar-qr { display: inline-flex; align-items: center; justify-content: center; }
+.mobile-nav-icon { display: inline-flex; align-items: center; justify-content: center; height: 22px; }
+
+/* ana sayfa */
+.date-line { color: var(--teal) !important; font-weight: 600; font-size: 12.5px !important; text-transform: capitalize; margin: 2px 0 4px !important; }
+.attention-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+.attention {
+  flex: 1 1 280px; display: flex; align-items: center; gap: 11px;
+  padding: 12px 15px; border-radius: 12px; border: 1px solid; text-decoration: none;
+  font-size: 14px; transition: transform .15s ease, box-shadow .15s ease;
+}
+.attention:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(24,39,56,.08); text-decoration: none; }
+.attention.danger { background: #fdf0ee; border-color: #f0cdc7; color: #8e2a1f; }
+.attention.warn { background: #fdf6e3; border-color: #efdfae; color: #7a5a06; }
+.attention strong { font-family: 'IBM Plex Mono', monospace; font-size: 15px; }
+
+.stat { position: relative; padding-right: 54px; }
+.stat-icon {
+  position: absolute; top: 13px; right: 13px; width: 32px; height: 32px;
+  border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* tablolar */
+tbody tr { transition: background .12s ease; }
+tbody tr[style*="cursor"]:hover { background: #f1f6f6; }
+tbody tr:last-child td { border-bottom: 0; }
+.card-h h2 { font-size: 16px; }
+.card-h a.small { font-weight: 600; }
+
+/* yükleniyor göstergesi */
+.spinner { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 56px 16px; }
+.spinner::before {
+  content: ''; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--pigment-dark);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* boş durumlar */
+.empty { padding: 38px 16px; }
+.empty strong { font-size: 14.5px; }
+
+/* depo ikonları */
+.warehouse-kpi-icon, .warehouse-detail-icon, .rack-symbol, .warehouse-empty-state > span {
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* giriş ekranı */
+.login-art { justify-content: space-between; gap: 32px; background:
+  radial-gradient(900px 420px at 0% 0%, #22344a 0%, transparent 60%), var(--ink); }
+.login-brand { display: flex; align-items: center; gap: 12px; }
+.login-brand .swatch { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--pigment) 50%, #c0392b 50%); box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.login-brand strong { display: block; color: #fff; font-size: 15px; line-height: 1.2; }
+.login-brand small { color: #8fa0b0; font-size: 12px; }
+.login-hero { display: flex; flex-direction: column; gap: 18px; }
+.login-points { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 11px; }
+.login-points li { display: flex; align-items: center; gap: 11px; color: #c4d0db; font-size: 14px; }
+.login-points .icon { color: var(--pigment); }
+.login-form { background: var(--paper); }
+.login-form .inner {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 30px 28px; box-shadow: 0 14px 40px rgba(24,39,56,.08); max-width: 380px;
+}
+.login-form .inner h2 { font-size: 22px; letter-spacing: -.02em; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 44px; }
+.pw-toggle {
+  position: absolute; right: 3px; top: 3px; width: 36px; min-height: 36px; padding: 0;
+  border: 0; background: transparent; color: var(--muted); border-radius: 7px;
+}
+.pw-toggle:hover { background: #eef1ee; color: var(--text); }
+@media (max-width: 900px) {
+  .login-art { gap: 22px; }
+  .login-points { display: none; }
+  .login-form { padding: 22px 16px 32px; }
+  .login-form .inner { padding: 24px 20px; }
+}
+
+/* erişilebilirlik */
+button:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--pigment-dark); outline-offset: 2px; }
