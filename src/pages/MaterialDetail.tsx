@@ -569,7 +569,7 @@ export default function MaterialDetail({ bySampleNo }: { bySampleNo?: boolean })
           )}
 
           {tab === 'qr' && (
-            <div className="qr-box">
+            <div className="qr-box qr-detail-panel">
               <QrImage
                 sampleNo={m.sample_no}
                 size={200}

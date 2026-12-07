@@ -44,7 +44,7 @@ export default function FileUpload({
   }
 
   return (
-    <div>
+    <div className="files-upload-panel">
       {err && <div className="alert alert-err">{err}</div>}
       <div className="row">
         <div className="field" style={{ margin: 0 }}>

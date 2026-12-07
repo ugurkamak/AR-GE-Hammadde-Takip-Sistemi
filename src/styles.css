@@ -641,3 +641,154 @@ th, td { padding: 10px 12px; }
   th, td { padding: 11px 13px; }
   th { background: #f5f8fa; }
 }
+
+
+/* ---------- Depo ekranı: kurumsal envanter görünümü ---------- */
+.warehouse-head { display:flex; justify-content:space-between; gap:24px; align-items:stretch; padding:24px 26px; border:1px solid #e2e9ef; border-radius:18px; background:linear-gradient(115deg,#fff 0%,#f0f6f7 100%); box-shadow:0 8px 24px rgba(24,44,62,.045); }
+.eyebrow { display:block; margin-bottom:6px; color:#268082; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.warehouse-head h1 { margin-bottom:7px; }
+.warehouse-head p { max-width:650px; margin:0; color:#738191; line-height:1.55; }
+.warehouse-total { min-width:210px; padding:15px 18px; display:flex; flex-direction:column; justify-content:center; border:1px solid #dce8e8; border-radius:14px; background:rgba(255,255,255,.8); }
+.warehouse-total span,.warehouse-total small { color:#71808e; font-size:11px; }
+.warehouse-total strong { color:#203a4b; font-size:31px; line-height:1.25; letter-spacing:-.04em; }
+.warehouse-overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin:0 0 20px; }
+.warehouse-kpi { display:flex; align-items:center; gap:13px; min-width:0; padding:16px; border:1px solid #e3eaf0; border-radius:14px; background:#fff; box-shadow:0 4px 15px rgba(24,44,62,.035); }
+.warehouse-kpi-icon { width:40px; height:40px; display:grid; place-items:center; flex:none; border-radius:12px; color:#24777a; background:#eaf4f3; font-size:21px; }
+.warehouse-kpi div { display:flex; flex-direction:column; gap:3px; }
+.warehouse-kpi small { color:#7b8996; font-size:11px; }
+.warehouse-kpi strong { color:#203a4b; font-size:22px; line-height:1.1; }
+.warehouse-section-picker { margin-bottom:18px; padding:18px; border:1px solid #e2e9ef; border-radius:16px; background:#fff; box-shadow:0 4px 16px rgba(24,44,62,.03); }
+.warehouse-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+.warehouse-section-heading h2 { margin:0 0 4px; font-size:15px; }
+.warehouse-section-heading p { margin:0; color:#82909c; font-size:12px; }
+.warehouse-section-heading > span { color:#71808e; font-size:11px; }
+.warehouse-sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; overflow:visible; padding:0; margin:0; }
+.warehouse-section-card { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; padding:13px 14px; border:1px solid #e4eaf0; border-radius:12px; background:#f9fbfc; text-align:left; color:#243849; transition:all .16s ease; }
+.warehouse-section-card:hover { border-color:#a9c9c8; background:#f4f9f8; transform:translateY(-1px); }
+.warehouse-section-card.active { border-color:#4c9291; background:linear-gradient(135deg,#eff8f7,#fff); box-shadow:inset 0 0 0 1px rgba(54,128,127,.12); }
+.warehouse-section-code { color:#267b7d; font:700 11px 'IBM Plex Mono',monospace; letter-spacing:.06em; }
+.warehouse-section-card strong { font-size:13px; }
+.warehouse-section-meta { color:#7d8994; font-size:10px; }
+.warehouse-mini-track,.warehouse-progress { display:block; width:100%; height:5px; overflow:hidden; border-radius:9px; background:#e9eef1; }
+.warehouse-mini-track { margin-top:3px; }
+.warehouse-mini-track i,.warehouse-progress i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#277b7d,#61aaa1); }
+.warehouse-workspace { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr); gap:16px; align-items:start; }
+.warehouse-rack-card { min-width:0; }
+.warehouse-rack-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.warehouse-rack-head h2 { margin:0 0 4px; }
+.warehouse-rack-head p { margin:0; color:#82909c; font-size:11px; }
+.warehouse-occupancy { display:flex; flex-direction:column; align-items:flex-end; }
+.warehouse-occupancy strong { color:#277b7d; font-size:25px; line-height:1.1; }
+.warehouse-occupancy span { color:#82909c; font-size:10px; }
+.warehouse-progress { height:7px; margin:0 20px; width:calc(100% - 40px); }
+.warehouse-legend { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 20px 4px; color:#788694; font-size:10px; }
+.warehouse-legend span { display:inline-flex; align-items:center; gap:5px; }
+.warehouse-legend i { width:9px; height:9px; display:inline-block; border-radius:3px; }
+.legend-empty { background:#f1f4f6; border:1px solid #dce4e9; }
+.legend-full { background:#f9e9bd; border:1px solid #e8ca7c; }
+.legend-selected { background:#dcefee; border:1px solid #4d9291; }
+.warehouse-legend b { margin-left:auto; color:#526474; }
+.warehouse-rack { gap:12px; }
+.warehouse-rack .rack-row { padding:13px 14px; border-color:#e5ebef; background:linear-gradient(135deg,#fbfcfd,#fff); }
+.rack-row-title { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.rack-row-title h4 { margin:0; color:#344b5d; font-size:11px; letter-spacing:.06em; }
+.rack-row-title small { margin-left:auto; color:#87939e; font-size:10px; }
+.rack-symbol { color:#388486; font-size:17px; }
+.warehouse-rack .level-row { align-items:center; }
+.warehouse-rack .level-label { width:62px; color:#8995a0; font-size:9px; font-weight:700; letter-spacing:.04em; }
+.warehouse-rack .bins { flex:1; display:grid; grid-template-columns:repeat(auto-fill,minmax(58px,1fr)); gap:7px; }
+.warehouse-bin { min-width:0; min-height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px; border:1px solid #e1e8ed; border-radius:8px; background:#f6f8f9; color:#7a8792; }
+.warehouse-bin span { font:700 12px 'IBM Plex Mono',monospace; }
+.warehouse-bin small { font-size:8px; font-weight:600; }
+.warehouse-bin.full { border-color:#e7d29b; background:linear-gradient(145deg,#fff7e3,#f8e9bf); color:#765a16; }
+.warehouse-bin.sel { outline:2px solid #2d8181; outline-offset:1px; border-color:#2d8181; background:#e4f2f0; color:#1d6466; }
+.warehouse-selection { position:sticky; top:18px; min-width:0; }
+.warehouse-selection .card-h { display:flex; align-items:center; justify-content:space-between; }
+.warehouse-selection .card-h h2 { margin:0; }
+.warehouse-detail-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; color:#277b7d; background:#eaf4f3; font-size:20px; }
+.warehouse-empty-state { display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 12px; }
+.warehouse-empty-state > span { width:48px; height:48px; display:grid; place-items:center; margin-bottom:12px; border-radius:15px; background:#eef5f5; color:#398384; font-size:25px; }
+.warehouse-empty-state strong { color:#344b5d; font-size:13px; }
+.warehouse-empty-state p { max-width:240px; margin:7px 0 0; color:#84919c; font-size:11px; line-height:1.55; }
+.warehouse-selected-summary { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:10px 12px; border-radius:9px; background:#eef6f5; color:#287577; }
+.warehouse-selected-summary strong { font-size:13px; }
+.warehouse-selected-summary span { font-size:10px; }
+.warehouse-material { padding:13px 0; border-bottom:1px solid #edf1f3; }
+.warehouse-material:last-child { border-bottom:0; }
+.warehouse-material-tag { display:inline-flex; margin-bottom:7px; padding:3px 7px; border-radius:5px; background:#eef4f6; color:#5d7180; font:700 10px 'IBM Plex Mono',monospace; }
+.warehouse-material > a { display:block; color:#263d4e; text-decoration:none; font-size:13px; }
+.warehouse-material > a:hover { color:#247b7c; }
+.warehouse-material .small { margin-top:4px; font-size:10px; }
+.warehouse-material-stock { display:flex; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed #e5ebef; font-size:11px; }
+.warehouse-material-stock span { color:#84919c; }
+.warehouse-material-stock strong { color:#287577; }
+.warehouse-footnote { margin-top:13px; color:#8995a0; font-size:11px; }
+@media (max-width:1100px) {
+  .warehouse-workspace { grid-template-columns:minmax(0,1.35fr) minmax(260px,.9fr); }
+  .warehouse-overview { gap:9px; }
+  .warehouse-kpi { padding:13px; }
+}
+@media (max-width:900px) {
+  .warehouse-head { padding:17px; }
+  .warehouse-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .warehouse-workspace { grid-template-columns:minmax(0,1fr); }
+  .warehouse-selection { position:static; }
+  .warehouse-sections { display:flex; flex-wrap:nowrap; overflow-x:auto; padding:2px 2px 9px; margin:0; }
+  .warehouse-section-card { flex:0 0 190px; }
+  .warehouse-rack .bins { display:flex; flex-wrap:nowrap; overflow-x:auto; padding:2px 2px 8px; }
+  .warehouse-bin { flex:0 0 58px; }
+}
+@media (max-width:520px) {
+  .warehouse-head { display:block; padding:15px; }
+  .warehouse-total { margin-top:13px; min-width:0; }
+  .warehouse-kpi { gap:9px; padding:11px; }
+  .warehouse-kpi-icon { width:34px; height:34px; font-size:18px; }
+  .warehouse-kpi strong { font-size:19px; }
+  .warehouse-section-picker { padding:13px; }
+  .warehouse-section-heading h2 { font-size:14px; }
+  .warehouse-rack-head { padding:13px; }
+  .warehouse-legend { padding:10px 13px 4px; gap:8px; }
+  .warehouse-progress { margin:0 13px; width:calc(100% - 26px); }
+  .warehouse-rack { padding:13px; }
+}
+
+/* Detay sekmeleri ve dosya/QR panelleri: kesilmeyen üst boşluk ve kaydırma */
+.material-tabs { position:relative !important; top:auto !important; z-index:2; overflow-x:auto; overflow-y:visible; padding-top:2px; scroll-margin-top:70px; }
+.material-tabs button { min-height:44px; line-height:1.35; padding-top:12px; padding-bottom:12px; }
+.material-tabs + .card-b { overflow:visible; }
+.files-upload-panel { padding:16px; margin-bottom:16px; border:1px solid #e4ebef; border-radius:12px; background:linear-gradient(135deg,#fbfcfd,#f3f8f8); }
+.files-upload-panel .row { align-items:flex-end; gap:14px; }
+.files-upload-panel .field { flex:1; min-width:180px; }
+.files-upload-panel input[type=file] { width:100%; max-width:100%; }
+.qr-detail-panel { min-height:300px; justify-content:center; padding:24px 14px; }
+.qr-detail-panel img { display:block; width:200px; height:200px; object-fit:contain; padding:10px; border:1px solid #e5ebef; border-radius:14px; background:#fff; box-shadow:0 8px 22px rgba(24,44,62,.07); }
+@media (max-width:520px) {
+  .files-upload-panel { padding:12px; }
+  .files-upload-panel .row { display:grid; grid-template-columns:minmax(0,1fr); }
+  .files-upload-panel .field { min-width:0; }
+  .qr-detail-panel { min-height:260px; padding:18px 8px; }
+}
+
+
+/* İşlem geçmişi sayfası */
+.activity-head { align-items:center; }
+.activity-head .btn { flex:none; }
+.activity-card { overflow:hidden; }
+.activity-toolbar { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:17px 20px; border-bottom:1px solid #e8edf1; background:#fbfcfd; }
+.activity-toolbar > div { display:flex; flex-direction:column; gap:3px; }
+.activity-toolbar strong { color:#2c4354; font-size:14px; }
+.activity-toolbar span { color:#85919b; font-size:11px; }
+.activity-toolbar input { width:min(360px,48%); margin:0; }
+.activity-timeline { max-width:920px; }
+.activity-timeline li { padding:15px 0 15px 22px; border-left:2px solid #dce8e8; }
+.activity-timeline li::before { width:10px; height:10px; left:-6px; top:19px; background:#368485; box-shadow:0 0 0 4px #eaf3f2; }
+.activity-event-top { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-bottom:5px; }
+.activity-date { color:#758391; font-size:11px; }
+.activity-user { padding:3px 8px; border-radius:20px; background:#eef3f5; color:#657785; font-size:10px; }
+.activity-timeline li > strong { color:#30495b; font-size:13px; }
+.activity-timeline li p { margin:5px 0 0; color:#788692; font-size:12px; line-height:1.5; }
+@media (max-width:600px) {
+  .activity-head .btn { margin-top:12px; }
+  .activity-toolbar { align-items:stretch; flex-direction:column; padding:14px; gap:10px; }
+  .activity-toolbar input { width:100%; }
+}
