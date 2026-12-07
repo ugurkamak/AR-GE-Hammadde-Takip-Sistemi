@@ -520,3 +520,17 @@ th, td { padding: 10px 12px; }
   .material-tabs { margin: 0 -13px; padding: 0 8px; top: 58px; }
   .material-tabs button { padding: 10px 11px; font-size: 12px; }
 }
+
+
+/* Depo raf planı: küçük ekranlarda yatay bölüm seçimi ve rahat raf gezinmesi */
+.warehouse-sections { flex-wrap: wrap; }
+.warehouse-selection { min-width: 0; }
+@media (max-width: 900px) {
+  .warehouse-sections { flex-wrap: nowrap; overflow-x: auto; padding: 2px 1px 9px; margin-right: -13px; scrollbar-width: thin; }
+  .warehouse-sections button { flex: 0 0 auto; min-height: 42px; }
+  .rack-row { padding: 10px; }
+  .level-row { align-items: flex-start; }
+  .bins { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 8px; min-width: 0; }
+  .bin { flex: 0 0 48px; min-height: 44px; }
+  .warehouse-selection { position: static !important; }
+}
