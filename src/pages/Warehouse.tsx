@@ -39,7 +39,6 @@ export default function Warehouse() {
   const selected = sel ? byBin[sel] ?? [] : []
   const totalSlots = sec ? sec.shelf_count * sec.level_count * sec.bin_count : 0
   const occupiedSlots = sec ? Object.keys(byBin).filter((code) => code.startsWith(`${sec.code}-`)).length : 0
-  const sectionRows = sec ? rows.filter((m) => !m.is_empty && m.shelf_code.startsWith(`${sec.code}-`)) : []
   const occupancy = totalSlots ? Math.round((occupiedSlots / totalSlots) * 100) : 0
   const totalOccupied = Object.keys(byBin).length
   const totalCapacity = sections.reduce((sum, s) => sum + s.shelf_count * s.level_count * s.bin_count, 0)
