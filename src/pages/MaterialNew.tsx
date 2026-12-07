@@ -189,11 +189,11 @@ export default function MaterialNew() {
           </div>
         </div>
 
-        <div className="btn-row">
+        <div className="btn-row form-actions">
           <button className="btn-accent" disabled={busy}>{busy ? 'Kaydediliyor…' : 'Hammaddeyi kaydet'}</button>
-          <button type="button" onClick={() => nav('/hammaddeler')}>Vazgec</button>
+          <button type="button" onClick={() => nav('/hammaddeler')}>Vazgeç</button>
         </div>
-        <p className="small muted mt">Kayit tamamlandiktan sonra dosya yukleme ve etiket yazdirma adimi acilir.</p>
+        <p className="small muted mt form-note">Zorunlu alanlar (*) doldurulmalıdır. Kayıt tamamlandığında numune numarası ve QR kod otomatik oluşturulur; ardından belge ekleyebilir ve etiket yazdırabilirsiniz.</p>
       </form>
     </>
   )

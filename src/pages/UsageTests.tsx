@@ -96,6 +96,46 @@ export default function UsageTests() {
               </table>
             )}
           </div>
+
+          <div className="mobile-records">
+            {tab === 'kullanim' ? fu.map((u) => (
+              <article className="mobile-record-card" key={u.id}>
+                <div className="mobile-record-head">
+                  <strong>{u.materials?.name ?? 'Hammadde'}</strong>
+                  <span className={u.is_used ? 'record-state positive' : 'record-state'}>{u.is_used ? 'Kullanıldı' : NOT_USED_REASONS[u.not_used_reason ?? 'diger']}</span>
+                </div>
+                <div className="mobile-record-meta">
+                  <Link className="mono" to={`/numune/${u.materials?.sample_no}`}>{u.materials?.sample_no ?? 'Numune no yok'}</Link>
+                  <span>{dt(u.created_at)}</span>
+                </div>
+                <div className="mobile-record-grid">
+                  <div><span>Miktar</span><b>{u.is_used || u.returned ? qty(u.quantity, u.unit) : '-'}</b></div>
+                  <div><span>Kullanıcı</span><b>{u.profiles?.full_name ?? '-'}</b></div>
+                  <div><span>Proje / deneme</span><b>{[u.project, u.trial_no].filter(Boolean).join(' / ') || '-'}</b></div>
+                </div>
+                {u.note && <p className="mobile-record-note">{u.note}</p>}
+              </article>
+            )) : ft.map((t) => (
+              <article className="mobile-record-card" key={t.id}>
+                <div className="mobile-record-head">
+                  <strong>{t.title ?? 'Test kaydı'}</strong>
+                  <ResultBadge value={t.result} />
+                </div>
+                <div className="mobile-record-meta">
+                  <Link className="mono" to={`/numune/${t.materials?.sample_no}`}>{t.materials?.sample_no ?? 'Numune no yok'}</Link>
+                  <span>{dt(t.tested_at, false)}</span>
+                </div>
+                <div className="mobile-record-grid">
+                  <div><span>Hammadde</span><b>{t.materials?.name ?? '-'}</b></div>
+                  <div><span>Kaydı giren</span><b>{t.profiles?.full_name ?? '-'}</b></div>
+                </div>
+                {t.description && <p className="mobile-record-note">{t.description}</p>}
+              </article>
+            ))}
+            {((tab === 'kullanim' && !fu.length) || (tab === 'test' && !ft.length)) && (
+              <div className="mobile-record-empty">Bu filtrede gösterilecek kayıt bulunmuyor.</div>
+            )}
+          </div>
         </div>
       </div>
     </>

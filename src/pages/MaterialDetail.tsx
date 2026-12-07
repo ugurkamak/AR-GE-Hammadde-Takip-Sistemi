@@ -152,48 +152,47 @@ export default function MaterialDetail({ bySampleNo }: { bySampleNo?: boolean })
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1>{m.name}</h1>
-
-          <p>
-            <span className="mono">{m.sample_no}</span> · {m.supplier} · Lot{' '}
-            <span className="mono">{m.lot_no}</span> ·{' '}
-            <span className="chip">{m.shelf_code}</span>
-          </p>
-
-          <div className="row mt">
-            <StatusBadge value={m.status} />
-            <ResultBadge value={m.test_result} />
-            <StockBadge
-              stock={m.current_stock}
-              min={m.min_stock}
-              unit={m.unit}
-            />
+      <div className="material-detail-head">
+        <Link className="material-back no-print" to="/hammaddeler">← Hammadde listesi</Link>
+        <div className="material-detail-top">
+          <div className="material-detail-title">
+            <h1>{m.name}</h1>
+            <div className="material-id-line">
+              <span className="mono">{m.sample_no}</span>
+              <span>{m.supplier}</span>
+            </div>
+            <div className="material-id-line">
+              <span>Lot: <b className="mono">{m.lot_no}</b></span>
+              <span>Raf: <b>{m.shelf_code}</b></span>
+            </div>
+            <div className="row material-statuses">
+              <StatusBadge value={m.status} />
+              <ResultBadge value={m.test_result} />
+              <StockBadge stock={m.current_stock} min={m.min_stock} unit={m.unit} />
+            </div>
           </div>
-        </div>
-
-        <div className="card" style={{ minWidth: 180 }}>
-          <div className="card-b">
+          <div className="material-stock-card">
             <div className="small muted">Mevcut stok</div>
-
             <div className="stock-hero">
               <span className="v">{qty(m.current_stock)}</span>
               <span>{m.unit}</span>
             </div>
-
-            <div className="small muted">
-              Gelen: {qty(m.initial_quantity, m.unit)} · Min:{' '}
-              {qty(m.min_stock, m.unit)}
-            </div>
+            <div className="small muted">İlk giriş: {qty(m.initial_quantity, m.unit)}</div>
+            <div className="small muted">Minimum stok: {qty(m.min_stock, m.unit)}</div>
           </div>
+        </div>
+        <div className="material-summary-strip">
+          <div><span>Stok hareketi</span><b>{moves.length}</b></div>
+          <div><span>Kullanım kaydı</span><b>{usages.length}</b></div>
+          <div><span>Test sonucu</span><b>{tests.length}</b></div>
+          <div><span>Ekli dosya</span><b>{files.length}</b></div>
         </div>
       </div>
 
       {msg && <div className="alert alert-ok">{msg}</div>}
       {err && <div className="alert alert-err">{err}</div>}
 
-      <div className="btn-row mb no-print">
+      <div className="btn-row mb no-print material-actions">
         <button
           className="btn-accent"
           onClick={() => setDialog('kullan')}
@@ -232,7 +231,7 @@ export default function MaterialDetail({ bySampleNo }: { bySampleNo?: boolean })
       </div>
 
       <div className="card">
-        <div className="tabs no-print">
+        <div className="tabs no-print material-tabs">
           {(
             [
               ['genel', 'Genel bilgiler'],
