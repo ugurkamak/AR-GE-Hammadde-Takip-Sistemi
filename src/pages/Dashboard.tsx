@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
 import { dt, qty } from '../lib/helpers'
 import { RESULT_COLOR, RESULT_LABEL } from '../lib/constants'
 import { ResultBadge } from '../components/Badges'
-import type { ActivityLog, Material, TestResult, Usage } from '../lib/types'
+import type { Material, TestResult, Usage } from '../lib/types'
 
 type Stats = Record<string, number>
 
@@ -16,12 +16,11 @@ export default function Dashboard() {
   const [usages, setUsages] = useState<Usage[]>([])
   const [pending, setPending] = useState<Material[]>([])
   const [critical, setCritical] = useState<Material[]>([])
-  const [logs, setLogs] = useState<ActivityLog[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     ;(async () => {
-      const [s, r, u, p, c, l] = await Promise.all([
+      const [s, r, u, p, c] = await Promise.all([
         supabase.rpc('dashboard_stats'),
         supabase.from('materials_view').select('*').order('created_at', { ascending: false }).limit(10),
         supabase
@@ -32,14 +31,12 @@ export default function Dashboard() {
           .limit(8),
         supabase.from('materials_view').select('*').eq('test_result', 'bekliyor').order('arrival_date').limit(8),
         supabase.from('materials_view').select('*').eq('is_critical', true).order('name').limit(8),
-        supabase.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(10),
       ])
       setStats((s.data as Stats) ?? null)
       setRecent((r.data as Material[]) ?? [])
       setUsages((u.data as Usage[]) ?? [])
       setPending((p.data as Material[]) ?? [])
       setCritical((c.data as Material[]) ?? [])
-      setLogs((l.data as ActivityLog[]) ?? [])
       setLoading(false)
     })()
   }, [])
@@ -167,22 +164,6 @@ export default function Dashboard() {
                 {!critical.length && <tr><td colSpan={4} className="empty"><strong>Kritik seviyede hammadde yok</strong>Stoklar minimum seviyenin uzerinde.</td></tr>}
               </tbody>
             </table>
-          </div>
-        </section>
-
-        <section className="card">
-          <div className="card-h"><h2>Son islemler</h2></div>
-          <div className="card-b">
-            <ul className="timeline">
-              {logs.map((l) => (
-                <li key={l.id}>
-                  <div className="t">{dt(l.created_at)} · {l.user_name ?? '-'}</div>
-                  <div>{l.action}{l.sample_no ? ` · ${l.sample_no}` : ''}</div>
-                  {l.detail && <div className="small muted">{l.detail}</div>}
-                </li>
-              ))}
-              {!logs.length && <li className="muted">Henuz islem yok.</li>}
-            </ul>
           </div>
         </section>
 
