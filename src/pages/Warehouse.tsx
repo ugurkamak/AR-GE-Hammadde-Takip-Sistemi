@@ -40,7 +40,7 @@ export default function Warehouse() {
         </div>
       </div>
 
-      <div className="row mb">
+      <div className="row mb warehouse-sections">
         {sections.map((s) => (
           <button key={s.code} className={s.code === active ? 'btn-primary' : ''} onClick={() => { setActive(s.code); setSel(null) }}>
             {s.code} · {s.name}
@@ -84,7 +84,7 @@ export default function Warehouse() {
           </div>
         </div>
 
-        <div className="card" style={{ alignSelf: 'start', position: 'sticky', top: 16 }}>
+        <div className="card warehouse-selection" style={{ alignSelf: 'start', position: 'sticky', top: 16 }}>
           <div className="card-h"><h2>{sel ?? 'Bir goz secin'}</h2></div>
           <div className="card-b">
             {!sel && <p className="muted">Soldaki raf planindan bir goz secerek icindeki numuneleri gorebilirsiniz.</p>}
