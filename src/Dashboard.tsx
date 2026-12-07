@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import Icon from '../components/Icon'
 import type { IconName } from '../components/Icon'
 import { dt, qty } from '../lib/helpers'
 import { RESULT_COLOR, RESULT_LABEL } from '../lib/constants'
-import { ResultBadge } from '../components/Badges'
+import { stockMeter, swatchFor } from '../lib/swatch'
 import type { Material, TestResult, Usage } from '../lib/types'
 
 type Stats = Record<string, number>
+
+function Dot({ color }: { color?: string | null }) {
+  const sw = swatchFor(color)
+  return <span className={`dot-swatch ${sw.known ? '' : 'unknown'}`} style={sw.known ? { background: sw.bg } : undefined} aria-hidden />
+}
 
 export default function Dashboard() {
   const nav = useNavigate()
@@ -26,15 +31,15 @@ export default function Dashboard() {
     ;(async () => {
       const [s, r, u, p, c] = await Promise.all([
         supabase.rpc('dashboard_stats'),
-        supabase.from('materials_view').select('*').order('created_at', { ascending: false }).limit(10),
+        supabase.from('materials_view').select('*').order('created_at', { ascending: false }).limit(8),
         supabase
           .from('usages')
           .select('*, profiles(full_name), materials(name, sample_no, unit)')
           .eq('is_used', true)
           .order('created_at', { ascending: false })
-          .limit(8),
-        supabase.from('materials_view').select('*').eq('test_result', 'bekliyor').order('arrival_date').limit(8),
-        supabase.from('materials_view').select('*').eq('is_critical', true).order('name').limit(8),
+          .limit(6),
+        supabase.from('materials_view').select('*').eq('test_result', 'bekliyor').order('arrival_date').limit(6),
+        supabase.from('materials_view').select('*').eq('is_critical', true).order('name').limit(6),
       ])
       setStats((s.data as Stats) ?? null)
       setRecent((r.data as Material[]) ?? [])
@@ -47,172 +52,196 @@ export default function Dashboard() {
 
   if (loading) return <div className="spinner">Yükleniyor…</div>
 
-  const cards: { key: string; label: string; to: string; color: string; icon: IconName }[] = [
+  const kpis: { key: string; label: string; to: string; color: string; icon: IconName }[] = [
     { key: 'toplam', label: 'Toplam hammadde', to: '/hammaddeler', color: '#2b3c4e', icon: 'layers' },
     { key: 'depoda', label: 'Depoda', to: '/hammaddeler?durum=depoda', color: '#2b6cb0', icon: 'box' },
-    { key: 'test_bekleyen', label: 'Test bekleyen', to: '/hammaddeler?sonuc=bekliyor', color: '#b58105', icon: 'flask' },
     { key: 'kullanimda', label: 'Kullanımda', to: '/hammaddeler?durum=kullanimda', color: '#d9772b', icon: 'beaker' },
+    { key: 'test_bekleyen', label: 'Test bekleyen', to: '/hammaddeler?sonuc=bekliyor', color: '#b58105', icon: 'flask' },
     { key: 'olumlu', label: 'Olumlu', to: '/hammaddeler?sonuc=olumlu', color: '#2f8f5b', icon: 'check' },
     { key: 'olumsuz', label: 'Olumsuz', to: '/hammaddeler?sonuc=olumsuz', color: '#c0392b', icon: 'alert' },
     { key: 'kritik', label: 'Kritik stok', to: '/hammaddeler?kritik=1', color: '#c0392b', icon: 'alert' },
     { key: 'biten', label: 'Biten', to: '/hammaddeler?durum=bitti', color: '#7a8691', icon: 'clock' },
   ]
 
+  const pie = (['olumlu', 'olumsuz', 'kismen', 'tekrar', 'bekliyor'] as TestResult[])
+    .map((k) => ({ name: RESULT_LABEL[k], value: stats?.[k === 'bekliyor' ? 'test_bekleyen' : k] ?? 0, color: RESULT_COLOR[k] }))
+    .filter((d) => d.value > 0)
+  const pieTotal = pie.reduce((n, d) => n + d.value, 0)
+
   const firstName = profile?.full_name?.trim().split(/\s+/)[0] ?? ''
   const today = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
   const criticalCount = stats?.kritik ?? 0
   const pendingCount = stats?.test_bekleyen ?? 0
-
-  const pie = (['olumlu', 'olumsuz', 'kismen', 'tekrar', 'bekliyor'] as TestResult[])
-    .map((k) => ({ name: RESULT_LABEL[k], value: stats?.[k === 'bekliyor' ? 'test_bekleyen' : k] ?? 0, color: RESULT_COLOR[k] }))
-    .filter((d) => d.value > 0)
+  const total = stats?.toplam ?? 0
 
   return (
     <>
-      <div className="page-head dashboard-head">
-        <div>
-          <h1>Hoş geldiniz{firstName ? `, ${firstName}` : ''}</h1>
-          <p className="date-line">{today}</p>
-          <p>Depodaki numunelerin anlık durumu, son hareketler ve sonucu bekleyen testler.</p>
+      <section className="dash-hero">
+        <div className="hero-main">
+          <span className="hero-date">{today}</span>
+          <h1>Merhaba{firstName ? `, ${firstName}` : ''}</h1>
+          <p>
+            {total
+              ? `Laboratuvarda kayıtlı ${total} hammadde var.`
+              : 'Henüz hammadde kaydı yok. İlk numuneyi ekleyerek başlayın.'}{' '}
+            {criticalCount + pendingCount > 0
+              ? 'Bugün ilgilenmeniz gereken kalemler yanda.'
+              : 'Bekleyen iş ve kritik stok görünmüyor.'}
+          </p>
+          <div className="btn-row">
+            <Link className="btn btn-accent" to="/qr-okut"><Icon name="qr" size={17} /> QR okut</Link>
+            <Link className="btn btn-ghost-light" to="/hammadde-girisi"><Icon name="plus" size={17} /> Hammadde girişi</Link>
+          </div>
         </div>
-        <div className="btn-row">
-          <Link className="btn" to="/qr-okut"><Icon name="qr" size={17} /> QR okut</Link>
-          <Link className="btn btn-accent" to="/hammadde-girisi"><Icon name="plus" size={17} /> Hammadde girişi</Link>
-        </div>
-      </div>
 
-      {(criticalCount > 0 || pendingCount > 0) && (
-        <div className="attention-strip mb" role="status">
-          {criticalCount > 0 && (
-            <Link to="/hammaddeler?kritik=1" className="attention danger">
-              <Icon name="alert" size={18} />
-              <span><strong>{criticalCount}</strong> hammaddede stok kritik seviyede</span>
-            </Link>
-          )}
-          {pendingCount > 0 && (
-            <Link to="/hammaddeler?sonuc=bekliyor" className="attention warn">
-              <Icon name="flask" size={18} />
-              <span><strong>{pendingCount}</strong> numunenin test sonucu bekleniyor</span>
-            </Link>
-          )}
+        <div className="hero-side">
+          <Link to="/hammaddeler?kritik=1" className={`hero-item ${criticalCount ? 'danger' : 'calm'}`}>
+            <span className="hero-ico"><Icon name={criticalCount ? 'alert' : 'check'} size={20} /></span>
+            <span className="hero-txt">
+              <strong>{criticalCount}</strong>
+              <span>{criticalCount ? 'kritik stokta hammadde' : 'kritik stok yok'}</span>
+            </span>
+          </Link>
+          <Link to="/hammaddeler?sonuc=bekliyor" className={`hero-item ${pendingCount ? 'warn' : 'calm'}`}>
+            <span className="hero-ico"><Icon name="flask" size={20} /></span>
+            <span className="hero-txt">
+              <strong>{pendingCount}</strong>
+              <span>{pendingCount ? 'test sonucu bekliyor' : 'bekleyen test yok'}</span>
+            </span>
+          </Link>
         </div>
-      )}
+      </section>
 
-      <div className="grid stat-grid dashboard-stat-grid mb">
-        {cards.map((c) => (
-          <button key={c.key} className="stat dashboard-stat" style={{ borderLeftColor: c.color }} onClick={() => nav(c.to)}>
-            <span className="stat-icon" style={{ color: c.color, background: `${c.color}1a` }}><Icon name={c.icon} size={18} /></span>
-            <span className="n">{stats?.[c.key] ?? 0}</span>
-            <span className="l">{c.label}</span>
+      <section className="kpi-strip" aria-label="Özet">
+        {kpis.map((c) => (
+          <button key={c.key} className="kpi" onClick={() => nav(c.to)}>
+            <span className="kpi-ico" style={{ color: c.color, background: `${c.color}18` }}><Icon name={c.icon} size={18} /></span>
+            <span className="kpi-body">
+              <span className="kpi-n">{stats?.[c.key] ?? 0}</span>
+              <span className="kpi-l">{c.label}</span>
+            </span>
           </button>
         ))}
-      </div>
+      </section>
 
-      <div className="grid col-2 dashboard-layout">
-        <section className="card dashboard-panel">
-          <div className="card-h">
-            <h2>Son gelen hammaddeler</h2>
-            <Link className="small" to="/hammaddeler">Tümü</Link>
-          </div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Numune</th><th>Hammadde</th><th>Firma</th><th>Stok</th><th>Raf</th></tr>
-              </thead>
-              <tbody>
-                {recent.map((m) => (
-                  <tr key={m.id} onClick={() => nav(`/hammadde/${m.id}`)} style={{ cursor: 'pointer' }}>
-                    <td className="mono">{m.sample_no}</td>
-                    <td>{m.name}</td>
-                    <td>{m.supplier}</td>
-                    <td>{qty(m.current_stock, m.unit)}</td>
-                    <td><span className="chip">{m.shelf_code}</span></td>
-                  </tr>
-                ))}
-                {!recent.length && <tr><td colSpan={5} className="empty"><strong>Henüz kayıt yok</strong>İlk hammadde girişini yapın.</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </section>
+      <div className="dash-cols">
+        <div className="dash-col">
+          <section className="panel">
+            <header className="panel-h">
+              <h2>Son gelen hammaddeler</h2>
+              <Link to="/hammaddeler">Tümünü gör</Link>
+            </header>
+            <ul className="feed">
+              {recent.map((m) => (
+                <li key={m.id}>
+                  <Link to={`/hammadde/${m.id}`} className="feed-row">
+                    <Dot color={m.color} />
+                    <span className="feed-main">
+                      <strong>{m.name}</strong>
+                      <small>{m.supplier} <span className="mono">{m.sample_no}</span></small>
+                    </span>
+                    <span className="feed-meta">
+                      <b>{qty(m.current_stock, m.unit)}</b>
+                      <span className="chip">{m.shelf_code}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+              {!recent.length && <li className="empty"><strong>Henüz kayıt yok</strong>İlk hammadde girişini yapın.</li>}
+            </ul>
+          </section>
 
-        <section className="card">
-          <div className="card-h"><h2>Son kullanımlar</h2><Link className="small" to="/kullanim-testler">Tümü</Link></div>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Tarih</th><th>Kullanan</th><th>Hammadde</th><th>Miktar</th></tr></thead>
-              <tbody>
-                {usages.map((u) => (
-                  <tr key={u.id}>
-                    <td>{dt(u.created_at)}</td>
-                    <td>{u.profiles?.full_name ?? '-'}</td>
-                    <td>{u.materials?.name}</td>
-                    <td>{qty(u.quantity, u.unit)}</td>
-                  </tr>
-                ))}
-                {!usages.length && <tr><td colSpan={4} className="empty"><strong>Kullanım kaydı yok</strong>QR okutup ilk kullanımı girin.</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </section>
+          <section className="panel">
+            <header className="panel-h">
+              <h2>Son kullanımlar</h2>
+              <Link to="/kullanim-testler">Tümünü gör</Link>
+            </header>
+            <ul className="feed">
+              {usages.map((u) => (
+                <li key={u.id} className="feed-row static">
+                  <span className="avatar sm" aria-hidden>{(u.profiles?.full_name ?? '?').trim().charAt(0).toLocaleUpperCase('tr-TR')}</span>
+                  <span className="feed-main">
+                    <strong>{u.materials?.name}</strong>
+                    <small>{u.profiles?.full_name ?? '-'}</small>
+                  </span>
+                  <span className="feed-meta">
+                    <b>{qty(u.quantity, u.unit)}</b>
+                    <small>{dt(u.created_at)}</small>
+                  </span>
+                </li>
+              ))}
+              {!usages.length && <li className="empty"><strong>Kullanım kaydı yok</strong>QR okutup ilk kullanımı girin.</li>}
+            </ul>
+          </section>
+        </div>
 
-        <section className="card">
-          <div className="card-h"><h2>Test sonucu bekleyenler</h2></div>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Numune</th><th>Hammadde</th><th>Geliş</th><th></th></tr></thead>
-              <tbody>
-                {pending.map((m) => (
-                  <tr key={m.id}>
-                    <td className="mono">{m.sample_no}</td>
-                    <td>{m.name}</td>
-                    <td>{dt(m.arrival_date, false)}</td>
-                    <td className="right"><Link className="btn btn-sm" to={`/hammadde/${m.id}`}>Sonuç gir</Link></td>
-                  </tr>
-                ))}
-                {!pending.length && <tr><td colSpan={4} className="empty"><strong>Bekleyen test yok</strong>Tüm numunelerin sonucu girilmiş.</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <div className="dash-col">
+          <section className="panel">
+            <header className="panel-h"><h2>Kritik stoklar</h2></header>
+            <ul className="feed">
+              {critical.map((m) => {
+                const { pct } = stockMeter(Number(m.current_stock), Number(m.initial_quantity), Number(m.min_stock))
+                return (
+                  <li key={m.id}>
+                    <Link to={`/hammadde/${m.id}`} className="feed-row stacked">
+                      <span className="feed-line">
+                        <span className="feed-main"><strong>{m.name}</strong><small>Raf <span className="chip">{m.shelf_code}</span></small></span>
+                        <span className="feed-meta"><b className="neg">{qty(m.current_stock, m.unit)}</b><small>min. {qty(m.min_stock, m.unit)}</small></span>
+                      </span>
+                      <span className="mat-meter slim"><span className="mat-meter-fill" style={{ width: `${pct}%` }} /></span>
+                    </Link>
+                  </li>
+                )
+              })}
+              {!critical.length && <li className="empty"><strong>Kritik seviyede hammadde yok</strong>Stoklar minimum seviyenin üzerinde.</li>}
+            </ul>
+          </section>
 
-        <section className="card">
-          <div className="card-h"><h2>Kritik stoklar</h2></div>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Hammadde</th><th>Mevcut</th><th>Minimum</th><th>Raf</th></tr></thead>
-              <tbody>
-                {critical.map((m) => (
-                  <tr key={m.id} onClick={() => nav(`/hammadde/${m.id}`)} style={{ cursor: 'pointer' }}>
-                    <td>{m.name}</td>
-                    <td style={{ color: 'var(--red)', fontWeight: 600 }}>{qty(m.current_stock, m.unit)}</td>
-                    <td>{qty(m.min_stock, m.unit)}</td>
-                    <td><span className="chip">{m.shelf_code}</span></td>
-                  </tr>
-                ))}
-                {!critical.length && <tr><td colSpan={4} className="empty"><strong>Kritik seviyede hammadde yok</strong>Stoklar minimum seviyenin üzerinde.</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </section>
+          <section className="panel">
+            <header className="panel-h"><h2>Test sonucu bekleyenler</h2></header>
+            <ul className="feed">
+              {pending.map((m) => (
+                <li key={m.id} className="feed-row static">
+                  <Dot color={m.color} />
+                  <span className="feed-main">
+                    <strong>{m.name}</strong>
+                    <small><span className="mono">{m.sample_no}</span> <span>{dt(m.arrival_date, false)}</span></small>
+                  </span>
+                  <Link className="btn btn-sm" to={`/hammadde/${m.id}`}>Sonuç gir</Link>
+                </li>
+              ))}
+              {!pending.length && <li className="empty"><strong>Bekleyen test yok</strong>Tüm numunelerin sonucu girilmiş.</li>}
+            </ul>
+          </section>
 
-        <section className="card">
-          <div className="card-h"><h2>Sonuç dağılımı</h2></div>
-          <div className="card-b" style={{ height: 280 }}>
-            {pie.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={pie} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={2}>
-                    {pie.map((d) => <Cell key={d.name} fill={d.color} />)}
-                  </Pie>
-                  <Tooltip />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="empty"><strong>Grafik için veri yok</strong>Test sonuçları girildikçe burada dağılım görünür.</div>
-            )}
-          </div>
-        </section>
+          <section className="panel">
+            <header className="panel-h"><h2>Sonuç dağılımı</h2></header>
+            <div className="donut-wrap">
+              {pie.length ? (
+                <>
+                  <div className="donut-chart">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie data={pie} dataKey="value" nameKey="name" innerRadius={52} outerRadius={80} paddingAngle={2} stroke="none">
+                          {pie.map((d) => <Cell key={d.name} fill={d.color} />)}
+                        </Pie>
+                        <Tooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                    <div className="donut-center"><b>{pieTotal}</b><span>numune</span></div>
+                  </div>
+                  <ul className="legend">
+                    {pie.map((d) => (
+                      <li key={d.name}><i style={{ background: d.color }} />{d.name}<b>{d.value}</b></li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <div className="empty"><strong>Grafik için veri yok</strong>Test sonuçları girildikçe burada dağılım görünür.</div>
+              )}
+            </div>
+          </section>
+        </div>
       </div>
     </>
   )
