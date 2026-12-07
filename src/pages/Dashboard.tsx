@@ -63,7 +63,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="page-head">
+      <div className="page-head dashboard-head">
         <div>
           <h1>Dashboard</h1>
           <p>Depodaki numunelerin anlik durumu, son hareketler ve sonucu bekleyen testler.</p>
@@ -74,17 +74,17 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="grid stat-grid mb">
+      <div className="grid stat-grid dashboard-stat-grid mb">
         {cards.map((c) => (
-          <button key={c.key} className="stat" style={{ borderLeftColor: c.color }} onClick={() => nav(c.to)}>
+          <button key={c.key} className="stat dashboard-stat" style={{ borderLeftColor: c.color }} onClick={() => nav(c.to)}>
             <span className="n">{stats?.[c.key] ?? 0}</span>
             <span className="l">{c.label}</span>
           </button>
         ))}
       </div>
 
-      <div className="grid col-2">
-        <section className="card">
+      <div className="grid col-2 dashboard-layout">
+        <section className="card dashboard-panel">
           <div className="card-h">
             <h2>Son gelen hammaddeler</h2>
             <Link className="small" to="/hammaddeler">Tumu</Link>
