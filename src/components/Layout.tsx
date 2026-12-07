@@ -10,6 +10,7 @@ const MENU = [
   { to: '/kullanim-testler', icon: '⚗', label: 'Kullanım & testler' },
   { to: '/depo', icon: '⌖', label: 'Depo / raflar' },
   { to: '/raporlar', icon: '▤', label: 'Raporlar' },
+  { to: '/islem-gecmisi', icon: '◷', label: 'Son işlemler' },
   { to: '/etiketler', icon: '▧', label: 'Etiketler' },
   { to: '/kullanicilar', icon: '♙', label: 'Kullanıcılar', adminOnly: true },
   { to: '/ayarlar', icon: '⚙', label: 'Ayarlar' },
