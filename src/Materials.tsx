@@ -106,7 +106,7 @@ export default function Materials() {
   )
 
   return (
-    <>
+    <div className="bento-materials">
       <div className="page-head">
         <div>
           <h1>Hammadde deposu</h1>
@@ -231,6 +231,6 @@ export default function Materials() {
         </div>
       </div>
       )}
-    </>
+    </div>
   )
 }
