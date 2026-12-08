@@ -1563,3 +1563,101 @@ label { color:var(--muted); }
   .card-b > .table-wrap { display:block !important; }
   .card-b > .mobile-records { display:none !important; }
 }
+
+
+/* ==========================================================================
+   BENTO GRID — Ana sayfa, Hammadde deposu ve Depo / raflar
+   Mevcut Supabase veri akışları, URL filtreleri ve sayfa yönlendirmeleri korunur.
+   ========================================================================== */
+.bento-dashboard,.bento-materials,.bento-warehouse { display:grid; gap:18px; min-width:0; }
+.bento-dashboard .dash-hero {
+  position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);
+  gap:24px; align-items:center; padding:clamp(22px,3vw,34px); margin:0; border:0; border-radius:22px;
+  color:#fff; background:radial-gradient(circle at 85% 15%,rgba(112,145,255,.32),transparent 34%),linear-gradient(118deg,#17243a 0%,#253c68 58%,#344f8d 100%);
+  box-shadow:0 14px 34px rgba(28,48,82,.13);
+}
+.bento-dashboard .hero-date { color:#c7d5f4; font-size:12px; letter-spacing:.04em; }
+.bento-dashboard .hero-main h1 { color:#fff; font-size:clamp(25px,3vw,34px); margin:9px 0; }
+.bento-dashboard .hero-main p { max-width:620px; color:#d7e1f4; font-size:13px; line-height:1.7; }
+.bento-dashboard .hero-side { display:grid; gap:10px; }
+.bento-dashboard .hero-item { min-width:0; padding:14px 16px; border:1px solid rgba(255,255,255,.15); border-radius:15px; background:rgba(255,255,255,.09); color:#fff; backdrop-filter:blur(8px); }
+.bento-dashboard .hero-item:hover { background:rgba(255,255,255,.15); text-decoration:none; }
+.bento-dashboard .hero-item .hero-txt strong { color:#fff; font-size:25px; }
+.bento-dashboard .hero-item .hero-txt span { color:#d7e1f4; }
+.bento-dashboard .kpi-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0; }
+.bento-dashboard .kpi { min-width:0; min-height:100px; display:flex; align-items:center; gap:13px; padding:17px; border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:var(--shadow); text-align:left; }
+.bento-dashboard .kpi:hover { border-color:#c7d5ee; background:#fff; transform:translateY(-2px); box-shadow:var(--shadow-lift); }
+.bento-dashboard .kpi-ico { width:42px; height:42px; flex:none; display:grid; place-items:center; border-radius:13px; }
+.bento-dashboard .kpi-n { font-size:25px; line-height:1.1; font-weight:800; color:var(--ink); }
+.bento-dashboard .kpi-l { margin-top:5px; color:var(--muted); font-size:12px; }
+.bento-dashboard .dash-cols { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; }
+.bento-dashboard .dash-col { display:grid; align-content:start; gap:16px; min-width:0; }
+.bento-dashboard .panel { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:var(--shadow); }
+.bento-dashboard .panel-h { min-height:56px; padding:16px 18px; border-bottom:1px solid var(--line); }
+.bento-dashboard .panel-h h2 { font-size:14px; font-weight:750; }
+.bento-dashboard .feed { padding:4px 18px 12px; }
+.bento-dashboard .feed li { border-color:#edf0f4; }
+.bento-dashboard .feed-row { gap:12px; padding:12px 0; }
+.bento-dashboard .feed-main strong { font-size:13px; }
+.bento-dashboard .feed-main small,.bento-dashboard .feed-meta small { font-size:11px; }
+.bento-dashboard .donut-wrap { padding:12px 18px 18px; }
+.bento-materials .page-head,.bento-warehouse .page-head { padding:0; margin:0; }
+.bento-materials .page-head h1,.bento-warehouse .page-head h1 { font-size:26px; font-weight:800; letter-spacing:-.025em; }
+.bento-materials .page-head p,.bento-warehouse .page-head p { margin-top:6px; line-height:1.6; }
+.bento-materials .page-head .btn-row { gap:8px; }
+.bento-materials .toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:16px; margin:0; border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:var(--shadow); }
+.bento-materials .search-box { min-width:0; }
+.bento-materials .search-box input { border:0; background:var(--surface); }
+.bento-materials .chip-filters { display:flex; gap:8px; padding:2px 0 6px; margin:0; overflow-x:auto; scrollbar-width:thin; }
+.bento-materials .filter-chip { flex:none; border:1px solid var(--line); border-radius:999px; background:#fff; padding:8px 12px; font-size:11px; }
+.bento-materials .filter-chip.active { color:#fff; border-color:var(--blue); background:var(--blue); }
+.bento-materials .mat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.bento-materials .mat-card,.bento-materials .material-mobile-card { border:1px solid var(--line); border-radius:17px; box-shadow:var(--shadow); }
+.bento-materials .material-desktop-table { overflow:hidden; border:1px solid var(--line); border-radius:17px; }
+.bento-warehouse .warehouse-overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0; }
+.bento-warehouse .warehouse-kpi { min-width:0; display:flex; align-items:center; gap:12px; padding:17px; border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:var(--shadow); }
+.bento-warehouse .warehouse-kpi-icon { width:42px; height:42px; flex:none; display:grid; place-items:center; border-radius:13px; }
+.bento-warehouse .warehouse-kpi strong { display:block; margin-top:3px; font-size:24px; font-weight:800; }
+.bento-warehouse .warehouse-section-picker { padding:18px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:var(--shadow); }
+.bento-warehouse .warehouse-section-heading { margin-bottom:14px; }
+.bento-warehouse .warehouse-section-card { min-width:0; padding:15px; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
+.bento-warehouse .warehouse-section-card strong { display:block; margin:8px 0 4px; font-size:13px; }
+.bento-warehouse .warehouse-workspace { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr); gap:15px; }
+.bento-warehouse .warehouse-rack-card,.bento-warehouse .warehouse-selection { overflow:hidden; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+.bento-warehouse .warehouse-rack-head { padding:18px 20px 12px; }
+.bento-warehouse .warehouse-rack .rack-row { padding:13px 0; }
+.bento-warehouse .warehouse-bin { min-width:43px; min-height:46px; border-radius:10px; }
+.bento-warehouse .warehouse-selection .card-h { padding:17px 18px; border-bottom:1px solid var(--line); }
+.bento-warehouse .warehouse-footnote { padding:12px 15px; border-radius:12px; background:var(--surface); color:var(--muted); font-size:11px; }
+@media (max-width:1100px) {
+  .bento-dashboard .kpi-strip { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .bento-warehouse .warehouse-workspace { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:900px) {
+  .bento-dashboard,.bento-materials,.bento-warehouse { gap:14px; }
+  .bento-dashboard .dash-hero { grid-template-columns:minmax(0,1fr); gap:18px; padding:22px; }
+  .bento-dashboard .hero-side { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bento-dashboard .kpi-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bento-dashboard .dash-cols { grid-template-columns:minmax(0,1fr); }
+  .bento-materials .toolbar { grid-template-columns:minmax(0,1fr); }
+  .bento-materials .mat-grid { grid-template-columns:minmax(0,1fr); }
+  .bento-warehouse .warehouse-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bento-warehouse .warehouse-sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+}
+@media (max-width:520px) {
+  .bento-dashboard .dash-hero { padding:19px; border-radius:18px; }
+  .bento-dashboard .hero-side { grid-template-columns:minmax(0,1fr); }
+  .bento-dashboard .kpi { min-height:88px; padding:12px; gap:9px; }
+  .bento-dashboard .kpi-ico { width:35px; height:35px; }
+  .bento-dashboard .kpi-n { font-size:22px; }
+  .bento-dashboard .panel { border-radius:15px; }
+  .bento-materials .page-head .btn-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bento-materials .page-head .btn-row > * { justify-content:center; }
+  .bento-warehouse .warehouse-overview { gap:9px; }
+  .bento-warehouse .warehouse-kpi { padding:11px; gap:8px; }
+  .bento-warehouse .warehouse-kpi-icon { width:34px; height:34px; }
+  .bento-warehouse .warehouse-kpi strong { font-size:20px; }
+  .bento-warehouse .warehouse-sections { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bento-warehouse .warehouse-rack-card .card-b { padding:12px; }
+  .bento-warehouse .warehouse-rack .bins { max-width:100%; overflow-x:auto; padding-bottom:5px; }
+}
