@@ -47,7 +47,7 @@ export default function Warehouse() {
   if (loading) return <div className="spinner">Depo bilgileri yükleniyor…</div>
 
   return (
-    <>
+    <div className="bento-warehouse">
       <div className="page-head warehouse-head">
         <div>
           <span className="eyebrow">ENVANTER YÖNETİMİ</span>
@@ -138,6 +138,6 @@ export default function Warehouse() {
         </aside>
       </div>
       <div className="warehouse-footnote">Raf kodu; bölüm – raf – kat – göz sırasıyla okunur. Örnek: A-03-02-04.</div>
-    </>
+    </div>
   )
 }
