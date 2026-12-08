@@ -75,7 +75,7 @@ export default function Dashboard() {
   const total = stats?.toplam ?? 0
 
   return (
-    <>
+    <div className="bento-dashboard">
       <section className="dash-hero">
         <div className="hero-main">
           <span className="hero-date">{today}</span>
@@ -243,6 +243,6 @@ export default function Dashboard() {
           </section>
         </div>
       </div>
-    </>
+    </div>
   )
 }
