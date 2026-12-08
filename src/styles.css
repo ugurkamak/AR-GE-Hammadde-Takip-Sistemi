@@ -1300,6 +1300,7 @@ tbody tr { transition: background-color .13s ease; }
     backdrop-filter: blur(2px);
   }
   .scrim:hover { background: rgba(12,23,34,.48); }
+  .scrim:active { transform: none; }
   .content { padding-top: 20px; }
 }
 @media (max-width: 520px) {
