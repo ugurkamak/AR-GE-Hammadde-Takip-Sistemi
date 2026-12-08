@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import Icon from '../Icon'
+import Icon, { type IconName } from '../Icon'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
-const MENU = [
+type MenuItem = { to: string; icon: IconName; label: string; end?: boolean; adminOnly?: boolean }
+
+const MENU: MenuItem[] = [
   { to: '/', icon: 'home', label: 'Ana sayfa', end: true },
   { to: '/hammaddeler', icon: 'box', label: 'Hammadde deposu' },
   { to: '/hammadde-girisi', icon: 'plus', label: 'Hammadde girişi', adminOnly: true },
@@ -17,7 +19,7 @@ const MENU = [
   { to: '/ayarlar', icon: 'settings', label: 'Ayarlar' },
 ]
 
-const MOBILE_MENU = [
+const MOBILE_MENU: MenuItem[] = [
   { to: '/', icon: 'home', label: 'Ana sayfa', end: true },
   { to: '/hammaddeler', icon: 'box', label: 'Hammaddeler' },
   { to: '/qr-okut', icon: 'qr', label: 'QR okut' },
