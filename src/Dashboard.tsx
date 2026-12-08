@@ -45,14 +45,10 @@ export default function Dashboard() {
   if (loading) return <div className="spinner">Yükleniyor…</div>
 
   const kpis: { key: string; label: string; to: string; color: string; icon: IconName }[] = [
-    { key: 'toplam', label: 'Toplam hammadde', to: '/hammaddeler', color: '#2b3c4e', icon: 'layers' },
-    { key: 'depoda', label: 'Depoda', to: '/hammaddeler?durum=depoda', color: '#2b6cb0', icon: 'box' },
-    { key: 'kullanimda', label: 'Kullanımda', to: '/hammaddeler?durum=kullanimda', color: '#d9772b', icon: 'beaker' },
-    { key: 'test_bekleyen', label: 'Test bekleyen', to: '/hammaddeler?sonuc=bekliyor', color: '#b58105', icon: 'flask' },
-    { key: 'olumlu', label: 'Olumlu', to: '/hammaddeler?sonuc=olumlu', color: '#2f8f5b', icon: 'check' },
-    { key: 'olumsuz', label: 'Olumsuz', to: '/hammaddeler?sonuc=olumsuz', color: '#c0392b', icon: 'alert' },
-    { key: 'kritik', label: 'Kritik stok', to: '/hammaddeler?kritik=1', color: '#c0392b', icon: 'alert' },
-    { key: 'biten', label: 'Biten', to: '/hammaddeler?durum=bitti', color: '#7a8691', icon: 'clock' },
+    { key: 'toplam', label: 'Toplam hammadde', to: '/hammaddeler', color: '#6366f1', icon: 'layers' },
+    { key: 'depoda', label: 'Depoda bulunan', to: '/hammaddeler?durum=depoda', color: '#0f9f8f', icon: 'box' },
+    { key: 'test_bekleyen', label: 'Test bekleyen', to: '/hammaddeler?sonuc=bekliyor', color: '#d97706', icon: 'flask' },
+    { key: 'kritik', label: 'Kritik stok', to: '/hammaddeler?kritik=1', color: '#e05252', icon: 'alert' },
   ]
 
   const pie = (['olumlu', 'olumsuz', 'kismen', 'tekrar', 'bekliyor'] as TestResult[])
