@@ -8,7 +8,7 @@ import type { IconName } from '../components/Icon'
 import { dt, qty } from '../lib/helpers'
 import { RESULT_COLOR, RESULT_LABEL } from '../lib/constants'
 import { stockMeter, swatchFor } from '../lib/swatch'
-import type { Material, TestResult, Usage } from '../lib/types'
+import type { Material, TestResult } from '../lib/types'
 
 type Stats = Record<string, number>
 
