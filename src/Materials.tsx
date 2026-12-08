@@ -140,6 +140,19 @@ export default function Materials() {
         </div>
       </div>
 
+      <section className="inventory-overview" aria-label="Envanter özeti">
+        <div className="inventory-overview-heading">
+          <div><span className="eyebrow">ENVANTER ÖZETİ</span><h2>Stok görünümü</h2></div>
+          <span>Canlı kayıtlar · Supabase</span>
+        </div>
+        <div className="inventory-stat-grid">
+          <article className="inventory-stat inventory-stat-total"><span className="inventory-stat-icon"><Icon name="layers" /></span><div><small>Toplam hammadde</small><strong>{rows.length}</strong><span>Tüm kayıtlar</span></div></article>
+          <article className="inventory-stat inventory-stat-critical"><span className="inventory-stat-icon"><Icon name="alert" /></span><div><small>Kritik stok</small><strong>{counts.kritik ?? 0}</strong><span>Minimum seviyede</span></div></article>
+          <article className="inventory-stat inventory-stat-pending"><span className="inventory-stat-icon"><Icon name="flask" /></span><div><small>Test bekleyen</small><strong>{counts.bekliyor ?? 0}</strong><span>Sonuç girişi gerekli</span></div></article>
+          <article className="inventory-stat inventory-stat-empty"><span className="inventory-stat-icon"><Icon name="box" /></span><div><small>Stok biten</small><strong>{counts.bitti ?? 0}</strong><span>Stokta bulunmuyor</span></div></article>
+        </div>
+      </section>
+
       <div className="toolbar mb">
         <div className="search-box">
           <Icon name="search" size={18} />

@@ -8,7 +8,7 @@ import type { IconName } from '../components/Icon'
 import { dt, qty } from '../lib/helpers'
 import { RESULT_COLOR, RESULT_LABEL } from '../lib/constants'
 import { stockMeter, swatchFor } from '../lib/swatch'
-import type { Material, TestResult, Usage } from '../lib/types'
+import type { Material, TestResult } from '../lib/types'
 
 type Stats = Record<string, number>
 
@@ -22,28 +22,20 @@ export default function Dashboard() {
   const { profile } = useAuth()
   const [stats, setStats] = useState<Stats | null>(null)
   const [recent, setRecent] = useState<Material[]>([])
-  const [usages, setUsages] = useState<Usage[]>([])
   const [pending, setPending] = useState<Material[]>([])
   const [critical, setCritical] = useState<Material[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     ;(async () => {
-      const [s, r, u, p, c] = await Promise.all([
+      const [s, r, p, c] = await Promise.all([
         supabase.rpc('dashboard_stats'),
         supabase.from('materials_view').select('*').order('created_at', { ascending: false }).limit(8),
-        supabase
-          .from('usages')
-          .select('*, profiles(full_name), materials(name, sample_no, unit)')
-          .eq('is_used', true)
-          .order('created_at', { ascending: false })
-          .limit(6),
         supabase.from('materials_view').select('*').eq('test_result', 'bekliyor').order('arrival_date').limit(6),
         supabase.from('materials_view').select('*').eq('is_critical', true).order('name').limit(6),
       ])
       setStats((s.data as Stats) ?? null)
       setRecent((r.data as Material[]) ?? [])
-      setUsages((u.data as Usage[]) ?? [])
       setPending((p.data as Material[]) ?? [])
       setCritical((c.data as Material[]) ?? [])
       setLoading(false)
@@ -91,6 +83,7 @@ export default function Dashboard() {
           <div className="btn-row">
             <Link className="btn btn-accent" to="/qr-okut"><Icon name="qr" size={17} /> QR okut</Link>
             <Link className="btn btn-ghost-light" to="/hammadde-girisi"><Icon name="plus" size={17} /> Hammadde girişi</Link>
+            <Link className="btn btn-ghost-light" to="/islem-gecmisi"><Icon name="clock" size={17} /> Son işlemler</Link>
           </div>
         </div>
 
@@ -151,28 +144,6 @@ export default function Dashboard() {
             </ul>
           </section>
 
-          <section className="panel">
-            <header className="panel-h">
-              <h2>Son kullanımlar</h2>
-              <Link to="/kullanim-testler">Tümünü gör</Link>
-            </header>
-            <ul className="feed">
-              {usages.map((u) => (
-                <li key={u.id} className="feed-row static">
-                  <span className="avatar sm" aria-hidden>{(u.profiles?.full_name ?? '?').trim().charAt(0).toLocaleUpperCase('tr-TR')}</span>
-                  <span className="feed-main">
-                    <strong>{u.materials?.name}</strong>
-                    <small>{u.profiles?.full_name ?? '-'}</small>
-                  </span>
-                  <span className="feed-meta">
-                    <b>{qty(u.quantity, u.unit)}</b>
-                    <small>{dt(u.created_at)}</small>
-                  </span>
-                </li>
-              ))}
-              {!usages.length && <li className="empty"><strong>Kullanım kaydı yok</strong>QR okutup ilk kullanımı girin.</li>}
-            </ul>
-          </section>
         </div>
 
         <div className="dash-col">

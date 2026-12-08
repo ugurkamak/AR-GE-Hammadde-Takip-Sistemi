@@ -1661,3 +1661,110 @@ label { color:var(--muted); }
   .bento-warehouse .warehouse-rack-card .card-b { padding:12px; }
   .bento-warehouse .warehouse-rack .bins { max-width:100%; overflow-x:auto; padding-bottom:5px; }
 }
+
+
+/* ==========================================================================
+   GERÇEK BENTO DÜZENİ — masaüstü bilgi mimarisi
+   Mobilde mevcut kart akışı korunur.
+   ========================================================================== */
+@media (min-width: 901px) {
+  .content { max-width: 1720px; padding: 30px 38px 56px; }
+  .bento-dashboard { gap: 22px; }
+  .bento-dashboard .dash-hero {
+    min-height: 238px; grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);
+    padding:34px 38px; border-radius:24px;
+    background:
+      radial-gradient(circle at 78% 12%,rgba(119,161,255,.34),transparent 28%),
+      radial-gradient(circle at 100% 100%,rgba(49,104,165,.55),transparent 40%),
+      linear-gradient(115deg,#101d31 0%,#1b3152 52%,#294b78 100%);
+    box-shadow:0 18px 42px rgba(18,36,61,.18);
+  }
+  .bento-dashboard .hero-main h1 { font-size:36px; letter-spacing:-.045em; }
+  .bento-dashboard .hero-main p { max-width:660px; font-size:14px; }
+  .bento-dashboard .hero-main .btn-row { margin-top:22px; gap:10px; }
+  .bento-dashboard .hero-main .btn { min-height:42px; padding:10px 15px; border-radius:10px; }
+  .bento-dashboard .hero-side { gap:12px; }
+  .bento-dashboard .hero-item {
+    min-height:78px; display:flex; align-items:center; gap:14px;
+    border-radius:16px; padding:16px 18px; background:rgba(255,255,255,.105);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .bento-dashboard .hero-item .hero-ico { width:42px; height:42px; display:grid; place-items:center; flex:none; border-radius:13px; background:rgba(255,255,255,.12); }
+  .bento-dashboard .hero-item .hero-txt { display:flex; flex-direction:column; gap:2px; }
+  .bento-dashboard .hero-item .hero-txt strong { font-size:28px; line-height:1.05; }
+  .bento-dashboard .hero-item .hero-txt span { font-size:12px; }
+  .bento-dashboard .kpi-strip { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .bento-dashboard .kpi {
+    min-height:112px; padding:19px; border-radius:18px; gap:15px;
+    box-shadow:0 5px 18px rgba(24,39,56,.045);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .bento-dashboard .kpi-ico { width:48px; height:48px; border-radius:15px; }
+  .bento-dashboard .kpi-n { font-size:29px; }
+  .bento-dashboard .kpi-l { font-size:12px; }
+  .bento-dashboard .dash-cols { grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .bento-dashboard .dash-col { gap:18px; }
+  .bento-dashboard .panel { border-radius:19px; box-shadow:0 5px 22px rgba(24,39,56,.045); }
+  .bento-dashboard .panel-h { min-height:62px; padding:18px 21px; }
+  .bento-dashboard .panel-h h2 { font-size:15px; }
+  .bento-dashboard .feed { padding:5px 21px 14px; }
+  .bento-dashboard .feed-row { min-height:58px; }
+  .bento-dashboard .donut-wrap { padding:18px 22px 22px; }
+  .bento-materials { gap:18px; }
+  .bento-materials > .page-head { padding:22px 25px; margin:0; border:1px solid #e2e9f0; border-radius:20px; background:linear-gradient(115deg,#fff 0%,#f2f7fa 100%); box-shadow:0 6px 22px rgba(24,39,56,.04); }
+  .bento-materials > .page-head h1 { font-size:30px; }
+  .bento-materials > .page-head .btn-row { gap:9px; }
+  .bento-materials > .page-head .btn { min-height:42px; padding:9px 15px; }
+  .inventory-overview { padding:19px 20px 20px; border:1px solid #e1e9ef; border-radius:20px; background:#fff; box-shadow:0 6px 22px rgba(24,39,56,.04); }
+  .inventory-overview-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; }
+  .inventory-overview-heading h2 { margin-top:3px; font-size:17px; font-weight:750; }
+  .inventory-overview-heading > span { color:var(--muted); font-size:11px; }
+  .inventory-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+  .inventory-stat { min-width:0; display:flex; align-items:center; gap:13px; padding:15px 17px; border:1px solid var(--line); border-radius:15px; background:#f9fbfc; }
+  .inventory-stat-icon { width:42px; height:42px; flex:none; display:grid; place-items:center; border-radius:13px; background:#e9f0f7; color:#315f89; }
+  .inventory-stat > div { display:flex; flex-direction:column; min-width:0; }
+  .inventory-stat small { color:var(--muted); font-size:11px; }
+  .inventory-stat strong { color:var(--ink); font-size:25px; line-height:1.2; font-weight:800; }
+  .inventory-stat > div > span { color:#8995a0; font-size:10px; }
+  .inventory-stat-critical .inventory-stat-icon { background:#fff0ed; color:#c34c3f; }
+  .inventory-stat-pending .inventory-stat-icon { background:#fff6df; color:#a77b16; }
+  .inventory-stat-empty .inventory-stat-icon { background:#edf0f3; color:#697887; }
+  .bento-materials .toolbar { padding:17px 19px; border-radius:17px; }
+  .bento-materials .search-box input { min-height:44px; }
+  .bento-materials .chip-filters { padding:4px 0 8px; gap:9px; }
+  .bento-materials .filter-chip { padding:9px 14px; font-size:12px; }
+  .bento-materials .mat-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .bento-materials .mat-card { border-radius:18px; }
+  .bento-warehouse { gap:19px; }
+  .bento-warehouse > .warehouse-head { padding:23px 27px; margin:0; border:1px solid #e1e9ef; border-radius:20px; background:linear-gradient(115deg,#fff 0%,#f1f6fa 100%); box-shadow:0 6px 22px rgba(24,39,56,.04); }
+  .bento-warehouse .warehouse-head h1 { font-size:30px; }
+  .bento-warehouse .warehouse-total { min-width:230px; padding:14px 20px; border:1px solid #dfe8ef; border-radius:16px; background:#fff; }
+  .bento-warehouse .warehouse-total strong { font-size:34px; }
+  .bento-warehouse .warehouse-overview { gap:14px; margin:0; }
+  .bento-warehouse .warehouse-kpi { min-height:105px; padding:18px; border-radius:17px; box-shadow:0 5px 18px rgba(24,39,56,.045); }
+  .bento-warehouse .warehouse-kpi-icon { width:46px; height:46px; border-radius:14px; }
+  .bento-warehouse .warehouse-kpi strong { font-size:27px; }
+  .bento-warehouse .warehouse-section-picker { padding:20px; border:1px solid #e1e9ef; border-radius:19px; box-shadow:0 5px 18px rgba(24,39,56,.04); }
+  .bento-warehouse .warehouse-section-heading h2 { font-size:17px; }
+  .bento-warehouse .warehouse-section-card { padding:16px; border-radius:15px; background:#f8fafc; }
+  .bento-warehouse .warehouse-section-card strong { font-size:14px; }
+  .bento-warehouse .warehouse-workspace { grid-template-columns:minmax(0,1.6fr) minmax(300px,.8fr); gap:17px; }
+  .bento-warehouse .warehouse-rack-card,.bento-warehouse .warehouse-selection { border-radius:19px; box-shadow:0 6px 22px rgba(24,39,56,.045); }
+  .bento-warehouse .warehouse-rack-head { padding:20px 22px 14px; }
+  .bento-warehouse .warehouse-rack-head h2 { font-size:17px; }
+  .bento-warehouse .warehouse-rack .rack-row { padding:16px 0; }
+  .bento-warehouse .warehouse-bin { min-height:54px; border-radius:11px; }
+  .bento-warehouse .warehouse-selection { top:20px; }
+}
+@media (max-width: 900px) {
+  .inventory-overview { padding:13px; border:1px solid var(--line); border-radius:15px; background:#fff; }
+  .inventory-overview-heading { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; margin-bottom:11px; }
+  .inventory-overview-heading h2 { margin-top:2px; font-size:15px; }
+  .inventory-overview-heading > span { padding-top:4px; color:var(--muted); font-size:9px; text-align:right; }
+  .inventory-stat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .inventory-stat { min-width:0; display:flex; align-items:center; gap:9px; padding:10px; border:1px solid var(--line); border-radius:12px; background:#fafcfd; }
+  .inventory-stat-icon { width:32px; height:32px; flex:none; display:grid; place-items:center; border-radius:10px; background:#e9f0f7; color:#315f89; }
+  .inventory-stat strong { display:block; color:var(--ink); font-size:19px; line-height:1.1; }
+  .inventory-stat small { display:block; color:var(--muted); font-size:10px; }
+  .inventory-stat > div > span { display:none; }
+}
